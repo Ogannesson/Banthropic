@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <mask id="fav-sever">
+      <rect width="64" height="64" fill="white"/>
+      <line x1="7" y1="57" x2="57" y2="7" stroke="black" stroke-width="5.6" stroke-linecap="square"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#FAF9F5"/>
+  <g mask="url(#fav-sever)">
+    <g fill="#BA5B38">
+      <rect x="28.75" y="9" width="6.5" height="17.5" rx="3.25"/>
+      <rect x="28.75" y="9" width="6.5" height="17.5" rx="3.25" transform="rotate(60 32 32)"/>
+      <rect x="28.75" y="9" width="6.5" height="17.5" rx="3.25" transform="rotate(240 32 32)"/>
+      <rect x="28.75" y="9" width="6.5" height="17.5" rx="3.25" transform="rotate(300 32 32)"/>
+      <circle cx="32" cy="32" r="4.8"/>
+    </g>
+    <g fill="#BA5B38" transform="translate(1.8 1.8)">
+      <rect x="28.75" y="37.5" width="6.5" height="17.5" rx="3.25"/>
+      <rect x="28.75" y="37.5" width="6.5" height="17.5" rx="3.25" transform="rotate(-60 32 32)"/>
+    </g>
+  </g>
+</svg>

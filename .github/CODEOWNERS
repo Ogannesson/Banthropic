@@ -1,0 +1,9 @@
+# Default owner review required for all PRs before merging to main
+* @Ogannesson
+
+# High-sensitivity runtime, build, and deployment files
+/src/worker/ @Ogannesson
+/cloudflare.config.ts @Ogannesson
+/vite.config.ts @Ogannesson
+/package.json @Ogannesson
+/.github/ @Ogannesson

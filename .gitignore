@@ -1,0 +1,10 @@
+node_modules/
+.cloudflare/
+.wrangler/
+dist/
+.env
+.env.*
+*.cpuprofile
+*.log
+.DS_Store
+Thumbs.db
