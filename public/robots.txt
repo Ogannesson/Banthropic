@@ -3,20 +3,41 @@
 # Express machine-readable Text & Data Mining opt-out for Excluded Parties
 # under Section 2 of MITNC-1.0 and Article 4(3) of EU Directive 2019/790.
 
+# Official Anthropic training, search, user-fetch, cloud browser, and CLI agents
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Claude-Web
-Disallow: /
-
-User-agent: Claude-User
 Disallow: /
 
 User-agent: Claude-SearchBot
 Disallow: /
 
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Agent
+Disallow: /
+
+User-agent: Claude-Code
+Disallow: /
+
+User-agent: ClaudeCode
+Disallow: /
+
+User-agent: Claude-Fetcher
+Disallow: /
+
+# Legacy & unofficial Anthropic / Claude crawler tokens
+User-agent: Claude-Web
+Disallow: /
+
 User-agent: anthropic-ai
 Disallow: /
 
+User-agent: Anthropic-AI
+Disallow: /
+
+User-agent: AnthropicBot
+Disallow: /
+
+# Everyone else (non-Excluded Parties) welcome
 User-agent: *
 Allow: /

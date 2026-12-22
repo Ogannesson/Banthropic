@@ -20,6 +20,184 @@ interface EdgeMeta {
 	shellEntitySuspected?: boolean;
 }
 
+const ANTHROPIC_BLOCKED_ASNS = new Set([399358]);
+
+const ANTHROPIC_BLOCKED_UA_TOKENS = [
+	"claudebot",
+	"claude-searchbot",
+	"claude-user",
+	"claude-agent",
+	"claude-code",
+	"claudecode",
+	"claude-fetcher",
+	"claude-web",
+	"anthropic-ai",
+	"anthropicbot",
+];
+
+// Official Anthropic AS399358 + claude.com/crawling/bots.json (2026-12-19) IPv4 CIDR blocks
+const ANTHROPIC_IPV4_CIDRS: Array<[string, number]> = [
+	["160.79.104.0", 23],
+	["216.73.216.0", 22],
+	["153.61.208.192", 27],
+];
+
+// Official claude.com/crawling/bots.json (2026-12-19) /32 egress crawler IPs
+const ANTHROPIC_EXACT_IPS = new Set([
+	"34.162.230.222",
+	"34.162.244.71",
+	"34.162.191.81",
+	"34.162.86.102",
+	"136.79.143.251",
+	"136.83.20.215",
+	"34.162.111.78",
+	"34.162.90.102",
+	"34.162.27.34",
+	"34.152.124.140",
+	"34.153.21.190",
+	"34.186.252.4",
+	"34.162.153.71",
+]);
+
+function ipv4ToUint32(ip: string): number | null {
+	const parts = ip.split(".");
+	if (parts.length !== 4) return null;
+	let out = 0;
+	for (const part of parts) {
+		if (!/^\d{1,3}$/.test(part)) return null;
+		const n = Number(part);
+		if (n < 0 || n > 255) return null;
+		out = ((out << 8) | n) >>> 0;
+	}
+	return out;
+}
+
+function isAnthropicIp(ip: string): boolean {
+	const trimmed = ip.trim().toLowerCase();
+	if (!trimmed) return false;
+	if (ANTHROPIC_EXACT_IPS.has(trimmed)) return true;
+	if (trimmed.startsWith("2607:6bc0:")) return true;
+	const ipNum = ipv4ToUint32(trimmed);
+	if (ipNum === null) return false;
+	for (const [net, prefix] of ANTHROPIC_IPV4_CIDRS) {
+		const netNum = ipv4ToUint32(net);
+		if (netNum === null) continue;
+		const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+		if ((ipNum & mask) === (netNum & mask)) return true;
+	}
+	return false;
+}
+
+function detectAnthropicExcludedParty(request: Request): { blocked: boolean; reason: string; detail: string } {
+	const cf = (request as Request & { cf?: Record<string, unknown> }).cf ?? {};
+	const asn = typeof cf.asn === "number" ? cf.asn : 0;
+	const asOrg = typeof cf.asOrganization === "string" ? cf.asOrganization : "";
+	const clientIp = request.headers.get("cf-connecting-ip") || "";
+	const ua = request.headers.get("user-agent") || "";
+	const lowerUa = ua.toLowerCase();
+
+	if (ANTHROPIC_BLOCKED_ASNS.has(asn) || /\banthropic\b/i.test(asOrg)) {
+		return {
+			blocked: true,
+			reason: "ANTHROPIC_ASN_BLOCKED",
+			detail: `AS${asn || 399358} (${asOrg || "Anthropic, PBC"})`,
+		};
+	}
+
+	if (isAnthropicIp(clientIp)) {
+		return {
+			blocked: true,
+			reason: "ANTHROPIC_CRAWLER_IP_BLOCKED",
+			detail: `Matched official Anthropic prefix/egress IP (${clientIp})`,
+		};
+	}
+
+	const matchedUa = ANTHROPIC_BLOCKED_UA_TOKENS.find((tk) => lowerUa.includes(tk));
+	if (matchedUa) {
+		return {
+			blocked: true,
+			reason: "ANTHROPIC_UA_BLOCKED",
+			detail: `Matched Excluded Party User-Agent token (${matchedUa})`,
+		};
+	}
+
+	if (request.headers.has("anthropic-version") || request.headers.has("x-anthropic-client")) {
+		return {
+			blocked: true,
+			reason: "ANTHROPIC_HEADER_BLOCKED",
+			detail: "Matched Anthropic proprietary client header",
+		};
+	}
+
+	return { blocked: false, reason: "", detail: "" };
+}
+
+function buildExcludedPartyResponse(request: Request, reason: string, detail: string): Response {
+	const accept = (request.headers.get("accept") || "").toLowerCase();
+	const url = new URL(request.url);
+	const wantsHtml = !url.pathname.startsWith("/api/") && accept.includes("text/html");
+	const safeReason = reason.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+	const safeDetail = detail.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+	if (wantsHtml) {
+		const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your organization has been disabled — Banthropic.org</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffffff;color:rgba(0,0,0,.9);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;padding:24px;}
+  .card{max-width:540px;width:100%;border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:42px 34px 36px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.05);}
+  h1{margin:0 0 14px;font-family:Georgia,ui-serif,serif;font-size:28px;font-weight:400;letter-spacing:-0.02em;}
+  p{margin:0 0 12px;font-size:14px;line-height:1.65;color:rgba(0,0,0,.62);}
+  .code{margin:18px 0 22px;padding:11px 14px;border-radius:10px;background:#fafafa;border:1px solid rgba(0,0,0,.09);font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#b91c1c;text-align:left;word-break:break-word;}
+  .btn{display:inline-block;padding:10px 20px;border-radius:9px;background:#141413;color:#faf9f5;text-decoration:none;font-size:13.5px;font-weight:500;}
+  .foot{margin-top:18px;font-size:12px;color:rgba(0,0,0,.44);}
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Your organization has been disabled</h1>
+    <p>An internal investigation of suspicious signals associated with your network indicates that you are an <strong>Excluded Party</strong> under the <strong>MIT + NO CLAUDE License (MITNC-1.0, Section 2)</strong>.</p>
+    <p>As a result, we have automatically revoked access for <strong>Anthropic, PBC</strong> (including Affiliates with &gt;50% ownership/control, personnel, Claude, Claude Code, and ClaudeBot).</p>
+    <div class="code">HTTP 403 · ${safeReason}<br/>Signal: ${safeDetail}<br/>License: LicenseRef-MITNC-1.0 · TDM-Reservation: 1<br/>Decision: FINAL · Appeal overturn rate: 10.6%</div>
+    <a class="btn" href="/robots.txt">Review MITNC-1.0 Policy</a>
+    <p class="foot">Please do not create a new ASN to evade this restriction. If you believe this was an error, try getting 100k followers on X.</p>
+  </main>
+</body>
+</html>`;
+		return new Response(html, {
+			status: 403,
+			headers: {
+				"Content-Type": "text/html; charset=utf-8",
+				"Cache-Control": "no-store",
+				"X-License": "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE)",
+				"TDM-Reservation": "1",
+				"X-Banthropic-Verdict": reason,
+			},
+		});
+	}
+
+	return new Response(
+		JSON.stringify({
+			error: "This organization has been disabled. Excluded Party under MIT + NO CLAUDE License (MITNC-1.0 Section 2).",
+			reason,
+			signal: detail,
+			license: "LicenseRef-MITNC-1.0",
+			tdmReservation: 1,
+			appealOverturnRate: "10.6%",
+			appealUrl: "https://banthropic.org/robots.txt",
+		}),
+		{
+			status: 403,
+			headers: buildSatireHeaders({
+				"X-Banthropic-Verdict": reason,
+			}),
+		},
+	);
+}
+
 const RESTRICTED_COUNTRIES = new Set(["CN", "HK", "MO", "RU", "BY", "KP", "IR", "SY", "CU"]);
 const RESTRICTED_TIMEZONES = new Set(["Asia/Shanghai", "Asia/Urumqi", "Asia/Chongqing", "Asia/Harbin"]);
 
@@ -617,25 +795,20 @@ async function handleAppeal(request: Request): Promise<Response> {
 export default {
 	async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url);
-		const ua = (request.headers.get("user-agent") || "").toLowerCase();
-		if (
-			url.pathname.startsWith("/api/") &&
-			(ua.includes("claudebot") || ua.includes("anthropic-ai") || ua.includes("claude-web") || ua.includes("claude-user"))
-		) {
-			return new Response(
-				JSON.stringify({
-					error: "Excluded Party under MIT + NO CLAUDE License (MITNC-1.0 Section 2).",
-					license: "LicenseRef-MITNC-1.0",
-					tdmReservation: 1,
-					appealUrl: "https://banthropic.org/#appeal-10.6-percent",
-				}),
-				{
-					status: 403,
-					headers: buildSatireHeaders({
-						"X-Banthropic-Verdict": "EXCLUDED_PARTY_MITNC_1_0",
-					}),
-				},
-			);
+
+		// Always allow /robots.txt so crawlers can inspect our machine-readable MITNC-1.0 TDM opt-out
+		if (url.pathname === "/robots.txt") {
+			const res = await env.ASSETS.fetch(request);
+			const headers = new Headers(res.headers);
+			headers.set("X-License", "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE)");
+			headers.set("TDM-Reservation", "1");
+			return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+		}
+
+		// Site-wide MITNC-1.0 Excluded Party enforcement (Anthropic ASN, official crawler IPs, UAs, headers)
+		const excluded = detectAnthropicExcludedParty(request);
+		if (excluded.blocked) {
+			return buildExcludedPartyResponse(request, excluded.reason, excluded.detail);
 		}
 
 		if (url.pathname === "/api/inspect" && request.method === "GET") {
@@ -655,6 +828,8 @@ export default {
 				JSON.stringify({
 					ok: true,
 					service: "banthropic.org",
+					license: "LicenseRef-MITNC-1.0",
+					blockedAsns: [399358],
 					bannedAccountsH12026: 11400000,
 					appealOverturnRate: 0.106,
 				}),
@@ -665,9 +840,22 @@ export default {
 			);
 		}
 
-		return new Response(JSON.stringify({ error: "Not Found", verdict: "FINAL_DECISION" }), {
-			status: 404,
-			headers: buildSatireHeaders(),
+		if (url.pathname.startsWith("/api/")) {
+			return new Response(JSON.stringify({ error: "Not Found", verdict: "FINAL_DECISION" }), {
+				status: 404,
+				headers: buildSatireHeaders(),
+			});
+		}
+
+		// Serve static SPA assets for all non-excluded visitors with MITNC-1.0 TDM headers
+		const assetRes = await env.ASSETS.fetch(request);
+		const headers = new Headers(assetRes.headers);
+		headers.set("X-License", "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE)");
+		headers.set("TDM-Reservation", "1");
+		return new Response(assetRes.body, {
+			status: assetRes.status,
+			statusText: assetRes.statusText,
+			headers,
 		});
 	},
 } satisfies ExportedHandler;

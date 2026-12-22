@@ -8,9 +8,10 @@ export default defineConfig({
 		entrypoint,
 		assets: {
 			notFoundHandling: "single-page-application",
-			runWorkerFirst: ["/api/*"],
+			runWorkerFirst: true,
 		},
 		env: {
+			ASSETS: bindings.assets(),
 			SITE_DOMAIN: bindings.text("banthropic.org"),
 		},
 		domains: ["banthropic.org", "www.banthropic.org"],
