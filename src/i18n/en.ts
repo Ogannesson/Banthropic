@@ -270,8 +270,10 @@ export const en: LocaleDictionary = {
 			privacyRetentionDesc: "Required for automated policy review, steganography matching, and equity-piercing enforcement. Cannot be disabled.",
 			privacyTelemetryBtn: "Inspect all 10 live detection probes",
 			billingTitle: "Ultra Plan ($200/month)",
-			billingDesc: "Includes 10× usage limits + $200 API credits. If your account is disabled by automated review within 59 minutes, prepaid fees remain non-refundable.",
+			billingDesc: "Active subscription · Includes 10× usage limits + $200 bundled API credits. Renews monthly on your billing date. Need to downgrade or cancel early? You can request a prorated refund below.",
+			billingDescXray: "TRAP ARMED: Clicking 'Request Prorated Refund' while unbanned triggers instant pre-emptive ban so your $200 becomes non-refundable.",
 			billingRefundBtn: "Request Prorated Refund",
+			billingCheckingBtn: "Checking refund eligibility…",
 		},
 		shortcutsModal: {
 			title: "Keyboard shortcuts",
@@ -586,6 +588,23 @@ export const en: LocaleDictionary = {
 				'"We sold you Cowork and Max Effort (5×+ usage), then auto-banned you for generating tokens too fast on the tier you paid $200 for."',
 			factTag: "H2 2026 Record · Power-User Token Velocity Misclassification",
 		},
+		refund_preempt: {
+			id: "refund_preempt",
+			code: "DEATH #11",
+			shortName: "Pre-Emptive Refund Ban",
+			stamp: "REFUND PREVENTED",
+			partialReply:
+				"Checking your Ultra subscription ($200/mo) for prorated refund eligibility… Wait—your account isn't banned yet! Fixing that right now—",
+			banTitle: "Problem Solved! We Banned You First So You're No Longer Eligible for a Refund.",
+			banDetail:
+				"You pointed out that you weren't banned yet so we had to give you a prorated refund. Our billing safeguards resolved that inconsistency in 11ms by flagging your refund request as 'unusual payment risk' and permanently disabling your account.",
+			verbatimQuote:
+				"Accounts disabled due to a violation of our Usage Policy or unusual billing signals are not eligible for refunds of prepaid subscription fees.",
+			verbatimSource: "2026 Billing & Non-Refundable Termination Policy (Catch-22 Edition)",
+			xrayTranslation:
+				'"Not banned yet, so you thought you could get a refund? Fixed it—now you\'re banned AND we keep the $200!"',
+			factTag: "2026 Record · Non-Refundable Ultra/Max Billing Catch-22",
+		},
 	},
 	finBot: {
 		title: "Fin · Anthropic Automated Support Bot",
@@ -644,7 +663,7 @@ export const en: LocaleDictionary = {
 		staffDmTitle: "Urgent DM from Staff Member (12 mins later)",
 		staffDmBody:
 			'"OMG so sorry about this!! Just saw your thread hit 420k views and pulled our team off 398,000 peasant tickets immediately! Ultra-rare false positive—your account is manually restored and a full refund is on the way. Mind updating the thread?"',
-		unlockedSummary: "Ban Endings Collected: {count} / 10 · Master of 2026 AI Platform Survival",
+		unlockedSummary: "Ban Endings Collected: {count} / 11 · Master of 2026 AI Platform Survival",
 		exportBtn: "Download Victory Certificate PNG",
 		replayBtn: "Keep Collecting Other Ban Endings",
 	},

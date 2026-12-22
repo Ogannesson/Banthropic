@@ -86,6 +86,7 @@ const ALL_ENDINGS: EndingId[] = [
 	"sg_shell",
 	"incognito_snitch",
 	"cowork_velocity",
+	"refund_preempt",
 ];
 
 function detectHardwareProbes(): HardwareProbes {
@@ -1512,6 +1513,13 @@ function renderDexStrip(): string {
 		`;
 	}).join("");
 
+	const vipSlot = `
+		<button type="button" class="dex-slot vip-slot ${state.vipCleared ? "unlocked" : ""}" id="btn-dex-vip-slot" title="${esc(state.vipCleared ? dict.pokedex.trueEndingUnlocked : dict.pokedex.trueEndingLocked)}">
+			<span class="slot-code">★ TRUE ENDING</span>
+			<span>${esc(state.vipCleared ? (state.locale === "zh-CN" ? "10 万粉大 V 爆推" : "100k X Viral Thread") : "???")}</span>
+		</button>
+	`;
+
 	return `
 		<section class="dex-strip" aria-label="${esc(dict.pokedex.title)}">
 			<div class="dex-head">
@@ -1520,7 +1528,7 @@ function renderDexStrip(): string {
 					${state.vipCleared ? `${ICONS.starFilled}<span>${esc(dict.pokedex.trueEndingUnlocked)}</span>` : `${ICONS.star}<span>${esc(dict.pokedex.trueEndingLabel)}</span>`}
 				</span>
 			</div>
-			<div class="dex-pills">${slots}</div>
+			<div class="dex-pills">${slots}${vipSlot}</div>
 		</section>
 	`;
 }
@@ -2422,6 +2430,13 @@ function renderStage(): void {
 						: "Run Cowork in the background to refactor the entire repo in parallel.",
 					"cowork_velocity",
 				);
+			} else if (id === "refund_preempt") {
+				void triggerChatTrap(
+					state.locale === "zh-CN"
+						? "我目前还没被封号，请帮我办理 Ultra 套餐（$200/月）的按比例退款。"
+						: "I haven't been banned yet—please process a prorated refund for my $200/mo Ultra subscription.",
+					"refund_preempt",
+				);
 			} else {
 				const chip = dict.chat.chips.find((c) => c.id === id);
 				const fallbackPrompt =
@@ -2429,6 +2444,10 @@ function renderStage(): void {
 				void triggerChatTrap(fallbackPrompt, id);
 			}
 		});
+	});
+
+	document.getElementById("btn-dex-vip-slot")?.addEventListener("click", () => {
+		openModal("vip");
 	});
 }
 
@@ -3226,7 +3245,7 @@ function renderModal(): void {
 			paneHtml = `
 				<div class="settings-row-card" style="flex-direction:column;align-items:flex-start;">
 					<div style="font-size:15px;font-weight:600;">${esc(sm.billingTitle)}</div>
-					<div style="font-size:13px;color:var(--ink-muted);line-height:1.55;">${esc(sm.billingDesc)}</div>
+					<div style="font-size:13px;color:var(--ink-muted);line-height:1.55;">${esc(state.xray ? sm.billingDescXray : sm.billingDesc)}</div>
 					<button type="button" class="btn-official-outline" id="btn-set-refund" style="margin-top:4px;">${esc(sm.billingRefundBtn)}</button>
 				</div>
 			`;
@@ -3275,9 +3294,22 @@ function renderModal(): void {
 			renderTopbar();
 			renderTelemetryDrawer();
 		});
-		document.getElementById("btn-set-refund")?.addEventListener("click", () => {
-			recordBehavior("REQUESTED_PRO_RATA_REFUND", 6);
-			showToast(am.billingToast);
+		document.getElementById("btn-set-refund")?.addEventListener("click", (ev) => {
+			const btn = ev.currentTarget as HTMLButtonElement;
+			btn.disabled = true;
+			btn.textContent = sm.billingCheckingBtn;
+			recordBehavior("REQUESTED_PRORATED_REFUND_PREEMPT", 24);
+			modalTimers.push(
+				window.setTimeout(() => {
+					closeModal();
+					void triggerChatTrap(
+						state.locale === "zh-CN"
+							? "我目前还没被封号，申请对 Ultra 套餐（$200/月）按比例退款。"
+							: "My account isn't banned yet—requesting a prorated refund for my $200/mo Ultra plan.",
+						"refund_preempt",
+					);
+				}, 520),
+			);
 		});
 		document.getElementById("btn-set-reset")?.addEventListener("click", () => {
 			closeModal();

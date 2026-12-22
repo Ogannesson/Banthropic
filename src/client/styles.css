@@ -3584,7 +3584,7 @@ body.xray-mode .btn-official-dark {
 
 .dex-pills {
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
+	grid-template-columns: repeat(4, 1fr);
 	gap: 8px;
 }
 
@@ -3624,6 +3624,19 @@ body.xray-mode .btn-official-dark {
 
 .dex-slot.unlocked .slot-code {
 	color: var(--accent);
+}
+
+.dex-slot.vip-slot {
+	border-color: rgba(16, 185, 129, 0.35);
+}
+
+.dex-slot.vip-slot .slot-code {
+	color: #059669;
+}
+
+.dex-slot.vip-slot.unlocked {
+	border-color: rgba(16, 185, 129, 0.55);
+	background: rgba(16, 185, 129, 0.11);
 }
 
 /* ==================== MODALS (COHESIVE WARM DARK #232220 + CUSTOM SCROLLBARS) ==================== */

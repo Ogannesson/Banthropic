@@ -571,7 +571,8 @@ async function handleChatTrap(request: Request): Promise<Response> {
 		| "oauth_harness"
 		| "ultra_speedrun"
 		| "incognito_snitch"
-		| "cowork_velocity" = "ultra_speedrun";
+		| "cowork_velocity"
+		| "refund_preempt" = "ultra_speedrun";
 
 	if (body.preset) {
 		if (
@@ -582,10 +583,13 @@ async function handleChatTrap(request: Request): Promise<Response> {
 			body.preset === "oauth_harness" ||
 			body.preset === "ultra_speedrun" ||
 			body.preset === "incognito_snitch" ||
-			body.preset === "cowork_velocity"
+			body.preset === "cowork_velocity" ||
+			body.preset === "refund_preempt"
 		) {
 			endingId = body.preset;
 		}
+	} else if (/(refund|chargeback|cancel subscription|prorated|退款|退钱|按比例退|取消订阅|拒付)/.test(lower)) {
+		endingId = "refund_preempt";
 	} else if (body.incognito || body.memoryEnabled === false || /(incognito|无痕|隐私|privacy|no log|memory off)/.test(lower)) {
 		endingId = "incognito_snitch";
 	} else if (body.cowork || body.effort === "max" || (body.pasted && prompt.length > 90) || /(cowork|batch|bulk|scrape|agent swarm|批量|多智能体)/.test(lower)) {

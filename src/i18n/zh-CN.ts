@@ -265,8 +265,10 @@ export const zhCN: LocaleDictionary = {
 			privacyRetentionDesc: "用于自动化政策审查、隐写术校验与股权穿透执行，强制启用且无法关闭。",
 			privacyTelemetryBtn: "查看全部 10 项实时检测探针",
 			billingTitle: "Ultra 套餐（$200/月）",
-			billingDesc: "包含 10× 用量限额 + $200 API 额度。即使付费后 59 分钟内触发自动误封，预付费用仍不予退还。",
+			billingDesc: "订阅状态正常 · 包含 10× 用量限额与 $200 API 额度，按月自动续费。如需提前取消订阅，可在下方申请按比例退还剩余费用。",
+			billingDescXray: "高危陷阱：未封号时点击“申请按比例退款”将触发风控先手永封，使你的 $200 立即符合不予退款条款。",
 			billingRefundBtn: "申请按比例退款",
+			billingCheckingBtn: "正在核算按比例退款资格…",
 		},
 		shortcutsModal: {
 			title: "键盘快捷键",
@@ -572,6 +574,22 @@ export const zhCN: LocaleDictionary = {
 			xrayTranslation: "“我们卖给你 $200 的 Cowork 和 5 倍耗额模式，但你真敢用满速率，我们就把你当爬虫封了。”",
 			factTag: "2026 H2 实证 · 重度开发者 Token 速率误杀潮",
 		},
+		refund_preempt: {
+			id: "refund_preempt",
+			code: "DEATH #11",
+			shortName: "未封先斩 · 精准拒退",
+			stamp: "REFUND PREVENTED",
+			partialReply:
+				"正在核算您的 Ultra 订阅（$200/月）按比例退款资格……等等，检测到您目前居然还没被封？正在火速为您补办封号——",
+			banTitle: "问题已解决！我们先把你封了，这样就符合“封禁后不予退款”条款了。",
+			banDetail:
+				"你刚才说“明明还没被封，凭什么不给我按比例退款”？我们的账单风控在 11ms 内圆满修复了这个逻辑漏洞：将你的退款请求判定为“异常支付/拒付风险”，当场永封账号，现在完美适用拒退条款。",
+			verbatimQuote:
+				"Accounts disabled due to a violation of our Usage Policy or unusual billing signals are not eligible for refunds of prepaid subscription fees.",
+			verbatimSource: "2026 账单与封禁不予退款条款（闭环版）",
+			xrayTranslation: "“还没被封所以得给你退款？小问题，11 毫秒先把你封了，现在合法没收这 $200 了！”",
+			factTag: "2026 实证 · Ultra/Max 拒退与先封后拒闭环",
+		},
 	},
 	finBot: {
 		title: "Fin · Anthropic 全自动信任与安全客服",
@@ -630,7 +648,7 @@ export const zhCN: LocaleDictionary = {
 		staffDmTitle: "来自官方员工的加急私信（12 分钟后）",
 		staffDmBody:
 			"“天哪太抱歉了！！我们刚看到您这条 42 万浏览的推文，立刻放下手里 39.8 万份普通用户的工单优先为您人工排查！这绝对是一次极其罕见的误伤，Ultra 账号已手动恢复，全额退款马上到账！方便的话能顺手更新一下那条推文吗？”",
-		unlockedSummary: "已收集封号死法：{count} / 10 · 真正学会了在 2026 年如何与垄断 AI 平台打交道",
+		unlockedSummary: "已收集封号死法：{count} / 11 · 真正学会了在 2026 年如何与垄断 AI 平台打交道",
 		exportBtn: "下载通关战绩证书 PNG",
 		replayBtn: "继续收集其他封号死法",
 	},

@@ -10,7 +10,8 @@ export type EndingId =
 	| "persona_trap"
 	| "sg_shell"
 	| "incognito_snitch"
-	| "cowork_velocity";
+	| "cowork_velocity"
+	| "refund_preempt";
 
 export interface PromptChip {
 	id: Exclude<EndingId, "persona_trap" | "sg_shell">;
@@ -292,7 +293,9 @@ export interface LocaleDictionary {
 			privacyTelemetryBtn: string;
 			billingTitle: string;
 			billingDesc: string;
+			billingDescXray: string;
 			billingRefundBtn: string;
+			billingCheckingBtn: string;
 		};
 		shortcutsModal: {
 			title: string;
