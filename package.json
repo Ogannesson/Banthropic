@@ -12,7 +12,8 @@
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
-		"typecheck": "cf workers types && tsc"
+		"typecheck": "cf workers types && tsc",
+		"test": "node --experimental-strip-types --test tests/*.test.ts"
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "^2.2.0",

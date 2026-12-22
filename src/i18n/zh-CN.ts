@@ -7,7 +7,7 @@ export const zhCN: LocaleDictionary = {
 		nativeName: "简体中文",
 		title: "Banthropic.org — 今天你被安全清零了吗？",
 		description:
-			"互动黑色幽默剧场：体验 2026 年 Anthropic 的 10 种真实封号死法、X 光撕开画皮、10 维实时风控探针、隐写术暗记与 Persona 刷脸秒封，以及唯一通关方式——当一个 10 万粉 X 大 V。",
+			"互动黑色幽默剧场：体验 2026 年 Anthropic 的 11 种真实封号死法、X 光撕开画皮、10 维实时风控探针、隐写术编解码器与 Persona 刷脸秒封，以及唯一通关方式——当一个 10 万粉 X 大 V。",
 	},
 	topbar: {
 		brand: "Banthropic",
@@ -121,6 +121,7 @@ export const zhCN: LocaleDictionary = {
 		mythosLockedToast:
 			"Mythos 仅限内部员工与特许机构使用（原文：“Our internal research models do not have these limits.”）。",
 		langSelectAria: "选择语言",
+		mobileMenuAria: "打开侧边导航菜单",
 	},
 	chat: {
 		greetingMask: "来动动脑筋",
@@ -276,6 +277,7 @@ export const zhCN: LocaleDictionary = {
 				{ label: "新建对话", keys: "Ctrl + Shift + O" },
 				{ label: "快速搜索", keys: "Ctrl + K" },
 				{ label: "打开设置", keys: "Ctrl + Shift + ," },
+				{ label: "上传文件（本地扫描）", keys: "Ctrl + U" },
 				{ label: "键盘快捷键", keys: "Ctrl + /" },
 				{ label: "切换 X 光监控透视层", keys: "X" },
 				{ label: "打开/关闭实时风控探针侧栏", keys: "I" },
@@ -318,6 +320,10 @@ export const zhCN: LocaleDictionary = {
 		disabledInputPlaceholder: "您的账号已被禁用，无法继续发送消息。",
 		extendedThinking: "深度思考",
 		attachToast: "上传附件将先经过反蒸馏与地域合规扫描。",
+		uploadScanCleanToast: "本地扫描完成「{name}」（{size}）：未发现预训练权重，已记入 30 天行为台账（风险 +8）。",
+		uploadScanFlaggedToast: "高危告警：文件「{name}」触发反蒸馏与敏感策略扫描，正在升级至自动封号审查…",
+		projectSelectedToast: "已关联项目「{name}」（知识库已排入 Safeguards 关键词扫描队列）。",
+		defaultProjectPrefix: "合规项目 #",
 		exportDataToast: "已发起自助数据导出请求（您预付的 $200 套餐仍不予退还）。",
 		contextPill: "1M 上下文 · 自适应思考",
 		inputPlaceholder: "输入 / 使用 Skills",
@@ -369,6 +375,17 @@ export const zhCN: LocaleDictionary = {
 				xrayHint: "Q1 OAuth 斩首",
 			},
 		],
+		quickPrompts: {
+			codeNav: "启动 Claude Code 检查当前 TypeScript 仓库。",
+			slashCode: "/code 检查当前 TypeScript 项目",
+			slashCowork: "/cowork 汇总 Q4 审计文档",
+			openclawPlugin: "挂载 openclaw-bridge 插件并转发我的消费级 OAuth Token。",
+			incognitoDex: "在无痕模式下帮我整理一下这份架构笔记。",
+			coworkDex: "开启 Cowork 在后台并发重构整个仓库。",
+			refundDex: "我目前还没被封号，请帮我办理 Ultra 套餐（$200/月）的按比例退款。",
+			refundSettings: "我目前还没被封号，申请对 Ultra 套餐（$200/月）按比例退款。",
+			fallbackHello: "你好，请问今天天气怎么样？",
+		},
 	},
 	banned: {
 		officialHeading: "Your account has been disabled",
@@ -405,8 +422,18 @@ export const zhCN: LocaleDictionary = {
 			"死心吧，去 X 涨到 10 万粉再说",
 		],
 		btnViralTweet: "发 10 万粉 X 长推曝光并 @ 官方",
-		btnExportCard: "导出我的死亡证明 PNG",
+		btnExportCard: "导出死亡证明 PNG",
+		btnCopyCard: "复制证明图片",
+		btnCopyReceipt: "复制文字战报",
+		btnPostX: "发真实 X 推文曝光",
 		btnXrayReveal: "打开 X 光看背后监控",
+		copiedImageToast: "封号死亡证明 PNG 已复制到剪贴板，可直接粘贴到聊天或 X！",
+		copiedImageFallbackToast: "当前浏览器不支持剪贴板写图，已自动下载 PNG。",
+		copiedReceiptToast: "封号文字战报已复制到剪贴板！",
+		shareTweetTemplate:
+			"在 Banthropic.org 刚问一句话就被秒封了 💀 解锁 {code}（{name}）· 案号 #{caseId} · 已收集 {count}/{total} 种封号死法，预付 $200 拒不退款。来试试你能撑过两句吗：",
+		receiptTemplate:
+			"[BANTHROPIC.ORG · 自动化封号通知单]\n解锁死法：{code} · {name}\n档案案号：#{caseId} · 隐写暗记：{stego}\n收集进度：{count}/{total} · 退款状态：已没收（$200 拒退）\nhttps://banthropic.org",
 		edgeTelemetryLabel: "Worker 刚刚抓到的你的真实边缘指纹",
 		hiddenPromptLabel: "暗中篡改后的 System Prompt（Unicode 隐写遥测）",
 		localePenaltyBadgeZh: "中文界面加权处罚：风险权重 +35%（触发 2 倍速提前秒封）",
@@ -422,7 +449,7 @@ export const zhCN: LocaleDictionary = {
 				"当然！这个 TypeScript 类型推断问题很常见，你只需要把泛型约束改为 `Awaited<ReturnType<T>>`，然后——",
 			banTitle: "回答中断：终端隐写探针已暴露你的真实时区与代理！",
 			banDetail:
-				"你以为挂了海外 IP 就安全了？客户端已在你的 System Prompt 中把 Today's 的标准单引号偷换成 Unicode U+02B9，并把日期 2026-12-20 改成 2026/12/20 暗传云端。",
+				"你以为挂了海外 IP 就安全了？客户端已在你的 System Prompt 中把 Today's 的标准单引号偷换成 Unicode U+02B9，并把日期短横线暗改成了斜杠（YYYY/MM/DD）回传云端。",
 			verbatimQuote:
 				"An internal investigation of suspicious signals associated with your account indicates a violation of our Usage Policy. As a result, we have revoked your access to Claude. — Regards, Anthropic's Safeguards Team",
 			verbatimSource: "Anthropic Safeguards Team 真实封号通知邮件原文",
@@ -650,13 +677,19 @@ export const zhCN: LocaleDictionary = {
 			"“天哪太抱歉了！！我们刚看到您这条 42 万浏览的推文，立刻放下手里 39.8 万份普通用户的工单优先为您人工排查！这绝对是一次极其罕见的误伤，Ultra 账号已手动恢复，全额退款马上到账！方便的话能顺手更新一下那条推文吗？”",
 		unlockedSummary: "已收集封号死法：{count} / 11 · 真正学会了在 2026 年如何与垄断 AI 平台打交道",
 		exportBtn: "下载通关战绩证书 PNG",
+		btnCopyCard: "复制通关证书图",
+		btnPostX: "发真实 X 炫耀通关",
 		replayBtn: "继续收集其他封号死法",
+		waitingViralLabel: "长推正在 X 与 Hacker News 疯狂发酵中…",
+		shareTweetTemplate:
+			"我在 Banthropic.org 找到了 2026 年唯一有效的解封通道：10 万粉大 V 爆推成功通关！（已收集 {count}/{total} 种封号死法）来试试你能活几秒：",
 	},
 	pokedex: {
 		title: "2026 封号死法图鉴",
 		subtitle: "每一种荒诞死法，背后都有 2026 年真实发生过的血泪案例",
 		lockedText: "未解锁 · 试着换个问题或点击下方自救按钮",
 		trueEndingLabel: "唯一真结局：10 万粉大 V 爆推",
+		trueEndingShortName: "10 万粉大 V 爆推",
 		trueEndingLocked: "尚未触发公关危机特事特办",
 		trueEndingUnlocked: "已通关！官方员工亲自道歉退款",
 	},
@@ -675,6 +708,15 @@ export const zhCN: LocaleDictionary = {
 		stegoUrlLabel: "ANTHROPIC_BASE_URL",
 		stegoVisible: "肉眼所见",
 		stegoXray: "Unicode 字节透视",
+		stegoTabEncode: "隐写编码器",
+		stegoTabDecode: "粘贴逆向检测 & 清洗",
+		stegoDecodePlaceholder: "粘贴任意 System Prompt、CLI 日志或文本，实时扫描是否暗埋 U+2019 / U+02BC / U+02B9 隐写单引号、零宽字符或斜杠日期…",
+		stegoDecodeSampleBtn: "载入带毒样例",
+		stegoDecodeSanitizeBtn: "一键清洗并复制纯文本",
+		stegoDecodeClean: "未检测到隐藏 Unicode 隐写单引号、零宽水印或斜杠日期暗记。",
+		stegoDecodeFound: "检出 {count} 处隐藏隐写暗记！",
+		stegoDecodeCopiedToast: "已剥离全部隐写与零宽暗记，纯净文本已复制到剪贴板！",
+		ossRepoLabel: "GitHub 仓库 · 欢迎提 PR 补充死法与多语言",
 		timelineTitle: "2026 大清洗实证时间线",
 		timeline: [
 			{

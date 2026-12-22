@@ -7,17 +7,19 @@ An interactive 2026 dark-satire web theater & Cloudflare Worker edge telemetry l
 
 ## Highlights
 
-- **Spoiler-Free 1:1 Workspace Mask**: Opens as a calm, neutral workspace complete with nested model/effort selectors, `+` tool & plugin menus, command-palette search (`Ctrl+K`), full-bezel Incognito mode, Cowork spotlight, and chat context menus — until your first prompt triggers a mid-sentence `HTTP 403` cutoff.
-- **10 Collectible 2026 Ban Endings + 1 True Ending**: Every ban ending pairs verbatim 2026 official notices/quotes with plain-English X-Ray translations, culminating in the only working appeal channel: a 100k-follower viral X thread.
+- **Spoiler-Free 1:1 Workspace Mask (Desktop & Mobile)**: Opens as a calm, neutral workspace complete with nested model/effort selectors, `+` tool & plugin menus, local file anti-distillation scanner (`Ctrl+U`), keyboard-navigable command-palette search (`Ctrl+K`), full-bezel Incognito mode, Cowork spotlight, mobile drawer sidebar, and chat context menus — until your first prompt triggers a mid-sentence `HTTP 403` cutoff.
+- **11 Collectible 2026 Ban Endings + 1 True Ending**: Every ban ending pairs verbatim 2026 official notices/quotes with plain-English X-Ray translations, including the pre-emptive refund ban catch-22 (`DEATH #11`), culminating in the only working appeal channel: a 100k-follower viral X thread.
 - **Live 10-Probe Safeguards Inspector (`I`) & X-Ray Surveillance Layer (`X`)**: Real Cloudflare Worker edge telemetry (`cf.country`, `cf.colo`, `cf.asn`, timezone drift) combined with live client probes (locale weight, hardware/webdriver, WebGL GPU, clipboard paste cadence, Unicode stego markers, and a 30-day behavioral ledger).
-- **Live Steganography Encoder (`/api/stego`)**: Reproduces the June 2026 `U+2019` / `U+02BC` / `U+02B9` apostrophe & date-slash mutation in real time.
-- **Extensible i18n (`src/i18n/`)**: English default with automatic browser locale detection, Simplified Chinese (`zh-CN`) with authentic `+35%` automated review risk weighting, and clean typed dictionaries ready for community translations.
+- **Live Steganography Encoder & Paste Detector (`/api/stego` & `/api/stego/decode`)**: Reproduces the June 2026 `U+2019` / `U+02BC` / `U+02B9` apostrophe & date-slash mutation in real time, and lets developers paste any prompt or CLI log to detect, inspect, and strip hidden Unicode watermarks in one click.
+- **Social Sharing & Verdict Certificates**: Download or copy high-res PNG verdict certificates to clipboard, copy formatted plain-text receipts, or post directly to X (`x.com/intent/tweet`), backed by a custom 1200×630 Open Graph / Twitter preview card.
+- **Extensible i18n (`src/i18n/`)**: English default with automatic browser locale detection, Simplified Chinese (`zh-CN` with authentic `+35%` automated review risk weighting), Traditional Chinese (`zh-TW`), and Japanese (`ja`) — all strictly checked against `LocaleDictionary`.
 
 ## Local Development
 
 ```bash
 npm install
 npm run typecheck
+npm test
 npm run dev
 ```
 
@@ -31,7 +33,7 @@ npm run build
 
 Community PRs are very welcome — especially new locales, verified 2026 ban receipts, and UI/satire polish! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
-- **CI**: All branches and pull requests automatically run `typecheck` and `build` with zero secrets.
+- **CI**: All branches and pull requests automatically run `typecheck`, `test`, and `build` with zero secrets.
 - **CD**: Production deployments to `banthropic.org` run exclusively on `main` via Cloudflare Workers Builds after maintainer review & approval.
 
 ## License & Disclaimer

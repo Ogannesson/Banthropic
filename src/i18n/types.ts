@@ -1,4 +1,4 @@
-export type LocaleCode = "zh-CN" | "en";
+export type LocaleCode = "zh-CN" | "en" | "zh-TW" | "ja";
 
 export type EndingId =
 	| "stego_tz"
@@ -154,6 +154,7 @@ export interface LocaleDictionary {
 		zhAutoToast: string;
 		mythosLockedToast: string;
 		langSelectAria: string;
+		mobileMenuAria: string;
 	};
 	chat: {
 		greetingMask: string;
@@ -330,6 +331,10 @@ export interface LocaleDictionary {
 		disabledInputPlaceholder: string;
 		extendedThinking: string;
 		attachToast: string;
+		uploadScanCleanToast: string;
+		uploadScanFlaggedToast: string;
+		projectSelectedToast: string;
+		defaultProjectPrefix: string;
 		exportDataToast: string;
 		contextPill: string;
 		inputPlaceholder: string;
@@ -345,6 +350,17 @@ export interface LocaleDictionary {
 		userLabel: string;
 		botLabelMask: string;
 		botLabelXray: string;
+		quickPrompts: {
+			codeNav: string;
+			slashCode: string;
+			slashCowork: string;
+			openclawPlugin: string;
+			incognitoDex: string;
+			coworkDex: string;
+			refundDex: string;
+			refundSettings: string;
+			fallbackHello: string;
+		};
 	};
 	banned: {
 		officialHeading: string;
@@ -376,7 +392,15 @@ export interface LocaleDictionary {
 		btnRefundTaunt: string[];
 		btnViralTweet: string;
 		btnExportCard: string;
+		btnCopyCard: string;
+		btnCopyReceipt: string;
+		btnPostX: string;
 		btnXrayReveal: string;
+		copiedImageToast: string;
+		copiedImageFallbackToast: string;
+		copiedReceiptToast: string;
+		shareTweetTemplate: string;
+		receiptTemplate: string;
 		edgeTelemetryLabel: string;
 		hiddenPromptLabel: string;
 		localePenaltyBadgeZh: string;
@@ -431,13 +455,18 @@ export interface LocaleDictionary {
 		staffDmBody: string;
 		unlockedSummary: string;
 		exportBtn: string;
+		btnCopyCard: string;
+		btnPostX: string;
 		replayBtn: string;
+		waitingViralLabel: string;
+		shareTweetTemplate: string;
 	};
 	pokedex: {
 		title: string;
 		subtitle: string;
 		lockedText: string;
 		trueEndingLabel: string;
+		trueEndingShortName: string;
 		trueEndingLocked: string;
 		trueEndingUnlocked: string;
 	};
@@ -451,6 +480,15 @@ export interface LocaleDictionary {
 		stegoUrlLabel: string;
 		stegoVisible: string;
 		stegoXray: string;
+		stegoTabEncode: string;
+		stegoTabDecode: string;
+		stegoDecodePlaceholder: string;
+		stegoDecodeSampleBtn: string;
+		stegoDecodeSanitizeBtn: string;
+		stegoDecodeClean: string;
+		stegoDecodeFound: string;
+		stegoDecodeCopiedToast: string;
+		ossRepoLabel: string;
 		timelineTitle: string;
 		timeline: ArchiveItem[];
 		tipsTitle: string;

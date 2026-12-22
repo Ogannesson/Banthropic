@@ -1,10 +1,12 @@
 import { en } from "./en.ts";
+import { ja } from "./ja.ts";
 import type { LocaleCode, LocaleDictionary } from "./types.ts";
 import { zhCN } from "./zh-CN.ts";
+import { zhTW } from "./zh-TW.ts";
 
 /**
  * Central locale registry (English first by default).
- * To add future languages (e.g. ja, zh-TW, ko, fr, de):
+ * To add future languages (e.g. ko, fr, de):
  * 1. Create src/i18n/<locale>.ts implementing LocaleDictionary
  * 2. Add the code to LocaleCode in src/i18n/types.ts
  * 3. Register it in LOCALE_REGISTRY below
@@ -12,6 +14,8 @@ import { zhCN } from "./zh-CN.ts";
 export const LOCALE_REGISTRY: Record<LocaleCode, LocaleDictionary> = {
 	en,
 	"zh-CN": zhCN,
+	"zh-TW": zhTW,
+	ja,
 };
 
 export const SUPPORTED_LOCALES: LocaleCode[] = Object.keys(LOCALE_REGISTRY) as LocaleCode[];
@@ -20,15 +24,19 @@ const STORAGE_KEY = "banthropic.locale";
 
 export function normalizeLocale(input: string | null | undefined): LocaleCode | null {
 	if (!input) return null;
-	const lower = input.trim().toLowerCase();
+	const lower = input.trim().toLowerCase().replaceAll("_", "-");
+	if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower.includes("hant")) {
+		return "zh-TW";
+	}
 	if (lower === "zh" || lower.startsWith("zh-")) return "zh-CN";
+	if (lower === "ja" || lower.startsWith("ja-")) return "ja";
 	if (lower === "en" || lower.startsWith("en-")) return "en";
 	return null;
 }
 
 /**
  * Resolution priority:
- * 1. Explicit URL param (?lang=en or ?lang=zh-CN)
+ * 1. Explicit URL param (?lang=en, ?lang=zh-CN, ?lang=zh-TW, ?lang=ja)
  * 2. Saved user preference in localStorage
  * 3. Automatic browser language detection (navigator.language)
  * 4. Default fallback: English ("en")

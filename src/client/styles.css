@@ -4180,12 +4180,239 @@ body.xray-mode .btn-official-dark {
 	100% { opacity: 1; transform: scale(1) rotate(-5deg); }
 }
 
+.plan-pill-anchor {
+	position: absolute;
+	top: 2px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.topbar-mobile-menu-btn,
+.sidebar-mobile-close {
+	display: none;
+}
+
+.sidebar-mobile-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 115;
+	background: rgba(12, 12, 11, 0.48);
+	backdrop-filter: blur(2px);
+}
+
+.sidebar-mobile-backdrop[hidden] {
+	display: none;
+}
+
+/* ==================== SOCIAL SHARE BAR (BANNED CARD) ==================== */
+
+.share-receipt-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px dashed rgba(250, 249, 245, 0.14);
+}
+
+.share-pill-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	border-radius: 9px;
+	border: 1px solid rgba(250, 249, 245, 0.16);
+	background: rgba(250, 249, 245, 0.05);
+	color: #e6e2d8;
+	font-size: 12.5px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s;
+}
+
+.share-pill-btn svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+.share-pill-btn:hover {
+	background: rgba(250, 249, 245, 0.12);
+	border-color: rgba(250, 249, 245, 0.3);
+	color: #ffffff;
+}
+
+.share-pill-btn.x-post {
+	background: #141413;
+	border-color: rgba(250, 249, 245, 0.32);
+	color: #ffffff;
+}
+
+.share-pill-btn.x-post:hover {
+	background: #000000;
+	border-color: rgba(250, 249, 245, 0.58);
+}
+
+/* ==================== STEGO LAB TABS & PASTE DETECTOR ==================== */
+
+.stego-box-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.stego-tab-group {
+	display: inline-flex;
+	padding: 2px;
+	border-radius: 8px;
+	background: rgba(0, 0, 0, 0.28);
+	border: 1px solid rgba(250, 249, 245, 0.1);
+}
+
+.stego-tab-btn {
+	border: none;
+	background: transparent;
+	color: #a8a298;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 500;
+	padding: 4px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.14s, color 0.14s;
+}
+
+.stego-tab-btn.active {
+	background: rgba(217, 119, 87, 0.2);
+	color: #f8d4c5;
+}
+
+.stego-decode-wrap {
+	margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stego-decode-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.stego-mini-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 10px;
+	border-radius: 7px;
+	border: 1px solid rgba(250, 249, 245, 0.16);
+	background: rgba(250, 249, 245, 0.06);
+	color: #e6e2d8;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	cursor: pointer;
+	transition: background 0.14s, border-color 0.14s;
+}
+
+.stego-mini-btn svg {
+	width: 13px;
+	height: 13px;
+}
+
+.stego-mini-btn:hover {
+	background: rgba(250, 249, 245, 0.13);
+}
+
+.stego-mini-btn.accent {
+	background: rgba(16, 185, 129, 0.16);
+	border-color: rgba(16, 185, 129, 0.45);
+	color: #6ee7b7;
+}
+
+.stego-mini-btn.accent:hover {
+	background: rgba(16, 185, 129, 0.26);
+}
+
+.stego-decode-status {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 8px 10px;
+	border-radius: 8px;
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	margin-top: 4px;
+}
+
+.stego-decode-status > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.stego-decode-status.clean {
+	background: rgba(16, 185, 129, 0.12);
+	border: 1px solid rgba(16, 185, 129, 0.35);
+	color: #6ee7b7;
+}
+
+.stego-decode-status.alert {
+	background: rgba(239, 68, 68, 0.13);
+	border: 1px solid rgba(239, 68, 68, 0.38);
+	color: #fca5a5;
+}
+
+.stego-signal-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 4px;
+}
+
+.stego-signal-chip {
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	padding: 2px 7px;
+	border-radius: 5px;
+	background: rgba(245, 158, 11, 0.15);
+	border: 1px solid rgba(245, 158, 11, 0.35);
+	color: #fcd34d;
+}
+
 @media (max-width: 900px) {
 	.workspace-shell,
 	.workspace-shell.sidebar-collapsed {
 		grid-template-columns: 1fr;
 	}
 	.sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: min(292px, 84vw);
+		z-index: 120;
+		transform: translateX(-105%);
+		transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+		box-shadow: 12px 0 36px rgba(0, 0, 0, 0.24);
+	}
+	.sidebar.mobile-open {
+		transform: translateX(0);
+	}
+	.topbar-mobile-menu-btn {
+		display: inline-flex;
+		width: 32px;
+		height: 32px;
+	}
+	.sidebar-mobile-close {
+		display: inline-flex;
+		margin-left: auto;
+	}
+	.sidebar #btn-collapse-sidebar {
 		display: none;
 	}
 	.locked-bottom-dock,
@@ -4194,6 +4421,33 @@ body.xray-mode .btn-official-dark {
 	}
 	.topbar-mobile-brand {
 		display: inline-flex;
+	}
+	.topbar {
+		padding: 0 10px;
+		gap: 6px;
+	}
+	.topbar-right {
+		gap: 4px;
+	}
+	.pill-btn {
+		padding: 4px 8px;
+		font-size: 11.5px;
+	}
+	.pill-btn .kbd-hint {
+		display: none;
+	}
+	.lang-trigger {
+		padding: 4px 7px;
+		font-size: 12px;
+	}
+	.telemetry-drawer {
+		width: min(360px, 100vw);
+	}
+	.floating-menu {
+		max-width: calc(100vw - 24px);
+	}
+	.account-popover {
+		width: min(260px, calc(84vw - 16px));
 	}
 	.dex-pills,
 	.dossier-stats,
@@ -4240,6 +4494,38 @@ body.xray-mode .btn-official-dark {
 		overflow-x: auto;
 	}
 	.topbar-center-pill {
+		display: none;
+	}
+	.composer-toolbar {
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.welcome-title {
+		font-size: clamp(24px, 6.8vw, 34px);
+	}
+	.modal-backdrop {
+		padding: 10px;
+	}
+}
+
+@media (max-width: 520px) {
+	.dex-pills {
+		grid-template-columns: 1fr;
+	}
+	.dossier-stats,
+	.dossier-timeline,
+	.dossier-tips,
+	.mini-stego-inputs,
+	.lang-grid {
+		grid-template-columns: 1fr;
+	}
+	.share-receipt-bar {
+		flex-direction: column;
+	}
+	.share-pill-btn {
+		justify-content: center;
+	}
+	.topbar-mobile-brand span {
 		display: none;
 	}
 }

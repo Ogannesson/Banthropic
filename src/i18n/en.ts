@@ -7,7 +7,7 @@ export const en: LocaleDictionary = {
 		nativeName: "English",
 		title: "Banthropic.org — Try Asking Two Questions Without Getting Banned",
 		description:
-			"A playable 2026 dark-satire theater: try to survive 10 real Anthropic ban endings, peel back the mask with X-Ray mode, inspect Unicode steganography & 10 live surveillance probes, or unlock the only true ending—going viral on X.",
+			"A playable 2026 dark-satire theater: try to survive 11 real Anthropic ban endings, peel back the mask with X-Ray mode, inspect & decode Unicode steganography with 10 live surveillance probes, or unlock the only true ending—going viral on X.",
 	},
 	topbar: {
 		brand: "Banthropic",
@@ -126,6 +126,7 @@ export const en: LocaleDictionary = {
 		mythosLockedToast:
 			'Mythos is restricted to internal staff & select partners. ("Our internal research models do not have these limits.")',
 		langSelectAria: "Select language",
+		mobileMenuAria: "Open navigation menu",
 	},
 	chat: {
 		greetingMask: "Back at it, Developer",
@@ -281,6 +282,7 @@ export const en: LocaleDictionary = {
 				{ label: "New chat", keys: "Ctrl + Shift + O" },
 				{ label: "Quick search", keys: "Ctrl + K" },
 				{ label: "Settings", keys: "Ctrl + Shift + ," },
+				{ label: "Upload file (local scan)", keys: "Ctrl + U" },
 				{ label: "Keyboard shortcuts", keys: "Ctrl + /" },
 				{ label: "Toggle X-Ray Surveillance Layer", keys: "X" },
 				{ label: "Toggle Safeguards Inspector Panel", keys: "I" },
@@ -323,6 +325,10 @@ export const en: LocaleDictionary = {
 		disabledInputPlaceholder: "Your account has been disabled. You can no longer send messages.",
 		extendedThinking: "Extended",
 		attachToast: "File attachments are scanned for distillation patterns before upload.",
+		uploadScanCleanToast: 'Scanned "{name}" ({size}): cleared of pretraining weights, logged to 30-day behavioral ledger (+8 risk).',
+		uploadScanFlaggedToast: 'ALERT: "{name}" tripped the anti-distillation & policy file scanner! Escalating immediately…',
+		projectSelectedToast: 'Attached chat to project "{name}" (knowledge base queued for Safeguards scan).',
+		defaultProjectPrefix: "Audit Project #",
 		exportDataToast: "Self-serve data export requested. (Your $200 subscription remains non-refundable.)",
 		contextPill: "1M context · Adaptive thinking",
 		inputPlaceholder: "Type / for skills",
@@ -374,6 +380,17 @@ export const en: LocaleDictionary = {
 				xrayHint: "Q1 OAuth Revocation",
 			},
 		],
+		quickPrompts: {
+			codeNav: "Launch Claude Code to inspect my current TypeScript repo.",
+			slashCode: "/code inspect current TypeScript repo",
+			slashCowork: "/cowork synthesize Q4 audit docs",
+			openclawPlugin: "Attach openclaw-bridge plugin and forward my consumer OAuth token.",
+			incognitoDex: "In incognito mode, help me summarize these architecture notes.",
+			coworkDex: "Run Cowork in the background to refactor the entire repo in parallel.",
+			refundDex: "I haven't been banned yet—please process a prorated refund for my $200/mo Ultra subscription.",
+			refundSettings: "My account isn't banned yet—requesting a prorated refund for my $200/mo Ultra plan.",
+			fallbackHello: "Hi there, how are you today?",
+		},
 	},
 	banned: {
 		officialHeading: "Your account has been disabled",
@@ -411,7 +428,17 @@ export const en: LocaleDictionary = {
 		],
 		btnViralTweet: "Post 100k-Follower Viral Thread on X",
 		btnExportCard: "Download Ban Certificate PNG",
+		btnCopyCard: "Copy PNG Image",
+		btnCopyReceipt: "Copy Text Receipt",
+		btnPostX: "Post Receipt on X",
 		btnXrayReveal: "Toggle X-Ray to See Behind the Mask",
+		copiedImageToast: "Ban certificate PNG copied to clipboard!",
+		copiedImageFallbackToast: "Clipboard image write unsupported here — downloaded PNG instead.",
+		copiedReceiptToast: "Ban receipt copied to clipboard!",
+		shareTweetTemplate:
+			"Got insta-banned on Banthropic.org — unlocked {code} ({name}) · Case #{caseId} · {count}/{total} endings collected. Prepaid $200: DENIED. Try asking two questions without getting disabled:",
+		receiptTemplate:
+			"[BANTHROPIC.ORG · AUTOMATED TERMINATION RECEIPT]\nEnding: {code} · {name}\nCase: #{caseId} · Stego: {stego}\nCollection: {count}/{total} · Refund: DENIED ($200 retained)\nhttps://banthropic.org",
 		edgeTelemetryLabel: "Live Edge Fingerprint Captured by Cloudflare Worker",
 		hiddenPromptLabel: "Covertly Mutated System Prompt (Unicode Telemetry)",
 		localePenaltyBadgeZh: "ZH-CN LOCALE PENALTY: +35% RISK WEIGHT (2× FASTER TERMINATION)",
@@ -427,7 +454,7 @@ export const en: LocaleDictionary = {
 				"Sure thing! That TypeScript inference issue is super easy to solve—just wrap your generic constraint in `Awaited<ReturnType<T>>` and—",
 			banTitle: "Interrupted: Covert CLI Steganography Exposed Your Timezone & Proxy!",
 			banDetail:
-				"Thought a clean VPN kept you safe? Your prompt's apostrophe in Today's was secretly swapped to invisible Unicode U+02B9 and the date hyphen mutated into slashes (2026/12/20).",
+				"Thought a clean VPN kept you safe? Your prompt's apostrophe in Today's was secretly swapped to invisible Unicode U+02B9 and the ISO date hyphens mutated into slashes (YYYY/MM/DD).",
 			verbatimQuote:
 				"An internal investigation of suspicious signals associated with your account indicates a violation of our Usage Policy. As a result, we have revoked your access to Claude. — Regards, Anthropic's Safeguards Team",
 			verbatimSource: "Verbatim Anthropic Safeguards Team revocation email",
@@ -665,13 +692,19 @@ export const en: LocaleDictionary = {
 			'"OMG so sorry about this!! Just saw your thread hit 420k views and pulled our team off 398,000 peasant tickets immediately! Ultra-rare false positive—your account is manually restored and a full refund is on the way. Mind updating the thread?"',
 		unlockedSummary: "Ban Endings Collected: {count} / 11 · Master of 2026 AI Platform Survival",
 		exportBtn: "Download Victory Certificate PNG",
+		btnCopyCard: "Copy Victory PNG",
+		btnPostX: "Share Victory on X",
 		replayBtn: "Keep Collecting Other Ban Endings",
+		waitingViralLabel: "Thread going viral on X & Hacker News…",
+		shareTweetTemplate:
+			"Beat Banthropic.org by unlocking the only working 2026 appeal channel: a 100k-follower viral X thread! ({count}/{total} ban endings collected). Can you ask two questions without getting banned?",
 	},
 	pokedex: {
 		title: "2026 Ban Endings Collection",
 		subtitle: "Every absurd death here is grounded in a documented 2026 incident",
 		lockedText: "Locked · Try another prompt or rescue button",
 		trueEndingLabel: "True Ending: 100k-Follower Viral Tweet",
+		trueEndingShortName: "100k X Viral Thread",
 		trueEndingLocked: "PR crisis override not triggered yet",
 		trueEndingUnlocked: "Cleared! Manual apology & full refund unlocked",
 	},
@@ -690,6 +723,15 @@ export const en: LocaleDictionary = {
 		stegoUrlLabel: "ANTHROPIC_BASE_URL",
 		stegoVisible: "What You See",
 		stegoXray: "Unicode Byte X-Ray",
+		stegoTabEncode: "Encoder (/api/stego)",
+		stegoTabDecode: "Paste Detector & Sanitizer",
+		stegoDecodePlaceholder: "Paste any system prompt, CLI log, or text here to scan for hidden U+2019 / U+02BC / U+02B9 apostrophes, zero-width chars, and CN slash dates…",
+		stegoDecodeSampleBtn: "Load Poisoned Sample",
+		stegoDecodeSanitizeBtn: "Copy Sanitized Text",
+		stegoDecodeClean: "Clean: no covert Unicode steganography, zero-width chars, or CN slash-date markers found.",
+		stegoDecodeFound: "Alert: detected {count} covert steganography marker(s)!",
+		stegoDecodeCopiedToast: "Sanitized text copied to clipboard (all stego markers stripped).",
+		ossRepoLabel: "GitHub Repo · PRs Welcome (Endings & i18n)",
 		timelineTitle: "2026 Great Purge Chronology",
 		timeline: [
 			{
